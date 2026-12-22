@@ -1,0 +1,41 @@
+version: 1
+name: lotus-haross-mcp-manifest-linter
+description: >-
+  Deterministic MCP manifest lint for publishers: server name, tool
+  definitions, inputSchema shape, and x402 pricing checks with a 0-100
+  score and coded issues. Catches the published-but-0-tools-discovered
+  failure before publish. Heuristic only; a clean lint does not guarantee
+  marketplace acceptance or discovery.
+runtime: python
+entry: server.py
+build:
+  install: pip install .
+startCommand:
+  type: stdio
+  command: python
+  args:
+    - server.py
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xc47a70730d39f2207a6506c0FD05E0EE014bBE91"
+  asset: usdc
+  tools:
+    - name: lint_manifest
+      price: "0.02"
+      description: Full manifest lint, score 0-100 plus coded issues
+    - name: lint_name
+      price: "0.01"
+      description: Server name format and generic-name discovery check
+    - name: lint_tool
+      price: "0.01"
+      description: One tool definition and inputSchema check
+    - name: lint_pricing
+      price: "0.01"
+      description: x402 pricing block and per-tool price coverage check
+    - name: lint_mcpize_yaml
+      price: "0.02"
+      description: Lint the shipped mcpize.yaml file with drift check
+    - name: lint_server_json
+      price: "0.01"
+      description: Lint an MCP registry server.json document
